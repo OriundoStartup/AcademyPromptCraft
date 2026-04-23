@@ -246,33 +246,23 @@ private fun PhaseNodeCard(
                 horizontalArrangement = Arrangement.spacedBy(16.dp),
                 modifier = Modifier.padding(top = 4.dp)
             ) {
-                Card(
-                    colors = CardDefaults.cardColors(containerColor = AppColors.PrimaryPurple.copy(alpha = 0.2f)),
-                    shape = RoundedCornerShape(8.dp),
-                    modifier = Modifier.size(28.dp)
+                Box(
+                    modifier = Modifier
+                        .size(28.dp)
+                        .background(AppColors.PrimaryPurple.copy(alpha = 0.3f), RoundedCornerShape(8.dp))
+                        .clickable { onLearn() },
+                    contentAlignment = Alignment.Center
                 ) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .clickable(enabled = !isLocked) { onLearn() },
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text("📖", fontSize = 14.sp)
-                    }
+                    Text("📖", fontSize = 14.sp, color = AppColors.TextPrimary)
                 }
-                Card(
-                    colors = CardDefaults.cardColors(containerColor = AppColors.PrimaryPurple.copy(alpha = 0.2f)),
-                    shape = RoundedCornerShape(8.dp),
-                    modifier = Modifier.size(28.dp)
+                Box(
+                    modifier = Modifier
+                        .size(28.dp)
+                        .background(AppColors.PrimaryPurple.copy(alpha = 0.3f), RoundedCornerShape(8.dp))
+                        .clickable { onChallenge() },
+                    contentAlignment = Alignment.Center
                 ) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .clickable(enabled = !isLocked) { onChallenge() },
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text("🎯", fontSize = 14.sp)
-                    }
+                    Text("🎯", fontSize = 14.sp, color = AppColors.TextPrimary)
                 }
             }
         }
