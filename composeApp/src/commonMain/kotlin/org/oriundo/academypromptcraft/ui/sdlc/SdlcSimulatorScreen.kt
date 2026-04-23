@@ -70,18 +70,6 @@ SdlcSimulatorContent(
                     project = state.project,
                     health = state.projectHealth,
                     xp = state.totalXp,
-                    navigateToPhase = { phaseId ->
-                        when (phaseId) {
-                            SdlcPhaseId.REQUIREMENTS -> navController.navigate(AppDestinations.SdlcRequirements)
-                            SdlcPhaseId.DESIGN -> navController.navigate(AppDestinations.SdlcDesign)
-                            SdlcPhaseId.IMPLEMENTATION -> navController.navigate(AppDestinations.SdlcImplementation)
-                            SdlcPhaseId.TESTING -> navController.navigate(AppDestinations.SdlcTesting)
-                            SdlcPhaseId.DEPLOYMENT -> navController.navigate(AppDestinations.SdlcDeployment)
-                            SdlcPhaseId.MAINTENANCE -> navController.navigate(AppDestinations.SdlcMaintenance)
-                            SdlcPhaseId.RETROSPECTIVE -> navController.navigate(AppDestinations.SdlcRetrospective)
-                            else -> {}
-                        }
-                    },
                     navigateToLearn = { phaseId ->
                         when (phaseId) {
                             SdlcPhaseId.REQUIREMENTS -> navController.navigate(AppDestinations.SdlcLearnRequirements)
@@ -102,18 +90,6 @@ SdlcSimulatorContent(
                 project = state.project,
                 health = state.projectHealth,
                 xp = state.totalXp,
-                navigateToPhase = { phaseId ->
-                    when (phaseId) {
-                        SdlcPhaseId.REQUIREMENTS -> navController.navigate(AppDestinations.SdlcRequirements)
-                        SdlcPhaseId.DESIGN -> navController.navigate(AppDestinations.SdlcDesign)
-                        SdlcPhaseId.IMPLEMENTATION -> navController.navigate(AppDestinations.SdlcImplementation)
-                        SdlcPhaseId.TESTING -> navController.navigate(AppDestinations.SdlcTesting)
-                        SdlcPhaseId.DEPLOYMENT -> navController.navigate(AppDestinations.SdlcDeployment)
-                        SdlcPhaseId.MAINTENANCE -> navController.navigate(AppDestinations.SdlcMaintenance)
-                        SdlcPhaseId.RETROSPECTIVE -> navController.navigate(AppDestinations.SdlcRetrospective)
-                        else -> {}
-                    }
-                },
                 navigateToLearn = { phaseId ->
                     when (phaseId) {
                         SdlcPhaseId.REQUIREMENTS -> navController.navigate(AppDestinations.SdlcLearnRequirements)
@@ -137,7 +113,6 @@ private fun SdlcSimulatorContent(
     project: SdlcProject,
     health: Int,
     xp: Int,
-    navigateToPhase: (SdlcPhaseId) -> Unit,
     navigateToLearn: (SdlcPhaseId) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -170,8 +145,7 @@ private fun SdlcSimulatorContent(
             items(project.phases) { phase ->
                 PhaseNodeCard(
                     phase = phase,
-                    onLearn = { navigateToLearn(phase.id) },
-                    onChallenge = { navigateToPhase(phase.id) }
+                    onClick = { navigateToLearn(phase.id) }
                 )
             }
         }
@@ -183,8 +157,7 @@ private fun SdlcSimulatorContent(
 @Composable
 private fun PhaseNodeCard(
     phase: SdlcPhase,
-    onLearn: () -> Unit,
-    onChallenge: () -> Unit
+    onClick: () -> Unit
 ) {
     val status = when {
         phase.isCompleted -> NodeStatus.COMPLETED
@@ -212,7 +185,9 @@ private fun PhaseNodeCard(
                 NodeStatus.LOCKED -> BorderStroke(1.dp, AppColors.BorderSubtle)
                 else -> null
             },
-            modifier = Modifier.size(64.dp)
+            modifier = Modifier
+                .size(64.dp)
+                .clickable(enabled = status != NodeStatus.LOCKED) { onClick() }
         ) {
             Box(
                 modifier = Modifier.fillMaxSize(),
@@ -230,42 +205,15 @@ private fun PhaseNodeCard(
             }
         }
 
-        Spacer(Modifier.height(4.dp))
+        Spacer(Modifier.height(8.dp))
 
         Text(
             text = phase.title,
             color = AppColors.TextPrimary,
-            fontSize = 11.sp,
+            fontSize = 12.sp,
             textAlign = TextAlign.Center,
-            maxLines = 2,
-            modifier = Modifier.clickable { if (!isLocked) onChallenge() }
+            maxLines = 2
         )
-
-        if (!isLocked) {
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(16.dp),
-                modifier = Modifier.padding(top = 4.dp)
-            ) {
-                Box(
-                    modifier = Modifier
-                        .size(28.dp)
-                        .background(AppColors.PrimaryPurple.copy(alpha = 0.3f), RoundedCornerShape(8.dp))
-                        .clickable { onLearn() },
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text("📖", fontSize = 14.sp, color = AppColors.TextPrimary)
-                }
-                Box(
-                    modifier = Modifier
-                        .size(28.dp)
-                        .background(AppColors.PrimaryPurple.copy(alpha = 0.3f), RoundedCornerShape(8.dp))
-                        .clickable { onChallenge() },
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text("🎯", fontSize = 14.sp, color = AppColors.TextPrimary)
-                }
-            }
-        }
     }
 }
 

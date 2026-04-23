@@ -126,13 +126,13 @@ private fun SdlcFeatureCard(
 ) {
     Column(
         modifier = modifier
-            .width(280.dp)
+            .width(260.dp)
             .clickable { onClick() }
     ) {
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(120.dp)
+                .height(100.dp)
                 .background(
                     Brush.horizontalGradient(
                         colors = listOf(
@@ -146,7 +146,7 @@ private fun SdlcFeatureCard(
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(16.dp)
+                    .padding(12.dp)
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -161,15 +161,17 @@ private fun SdlcFeatureCard(
                     )
                     Text(
                         text = "⚙️",
-                        fontSize = 24.sp
+                        fontSize = 20.sp
                     )
                 }
                 Spacer(modifier = Modifier.weight(1f))
                 Text(
                     text = "El Ciclo del Dev",
                     color = Color.White,
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.SemiBold
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
                 )
             }
         }
